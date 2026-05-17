@@ -1,0 +1,49 @@
+Using  the Postman
+
+
+
+GET	https://localhost:4000/api/product?page=1&pageSize=10	Get paginated list of products
+GET	https://localhost:4000/api/product/{id}	Get a single product by ID (e.g., .../api/product/3fa85f64-5717-4562-b3fc-2c963f66afa6)
+POST	https://localhost:4000/api/product	Create a new product (send JSON in body)
+PUT	https://localhost:4000/api/product/{id}	Update an existing product
+DELETE	https://localhost:4000/api/product/{id}	Delete a product
+GET	https://localhost:4000/api/product/colors	Get all available colors
+GET	https://localhost:4000/api/product/sizes	Get all available sizes
+GET	https://localhost:4000/api/product/{id}/colors	Get colors assigned to a specific product
+GET	https://localhost:4000/api/product/{id}/sizes	Get sizes assigned to a specific product
+GET	https://localhost:4000/api/product/{id}/variants	Get variant stock details for a product (includes color, size, stock quantity)
+
+
+
+POST	https://localhost:4000/api/stock/AddStock	Add stock to a product variant (send JSON with ProductId, ColorId, SizeId, Quantity)
+POST	https://localhost:4000/api/stock/RemoveStock	Remove stock from a product variant (same JSON structure)
+
+
+POST https://localhost:4000/api/product
+Content-Type: application/json
+
+{
+  "productCode": "P001",
+  "productName": "Sample Product",
+  "isFavourite": false,
+  "active": true,
+  "hsnCode": "1234",
+  "totalStock": 0,
+  "colorIds": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "sizeIds": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+}
+
+
+
+
+POST https://localhost:4000/api/stock/AddStock
+Content-Type: application/json
+
+{
+  "productId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "colorId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "sizeId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "quantity": 10
+}
+
+
